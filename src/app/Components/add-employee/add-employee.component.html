@@ -1,0 +1,124 @@
+<div class="Employee-wrapper">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="Employee-title">Employee</h2>
+    <i 
+      class="Back-btn btn btn-secondary" 
+      [routerLink]="['/read-employee']">
+      <i class="fa-solid fa-circle-arrow-left"></i> Back To Employees
+    </i>
+  </div>
+      @if(Message){
+  <div class="alert" 
+       [ngClass]="{
+         'alert-success': IsSuccess, 
+         'alert-danger': isError
+       }" 
+       role="alert"
+       [class.slide-down-up]="showAlert">
+    {{Message}}
+  </div>
+}
+
+      <form class="row g-3" [formGroup]="EmployeeForm" (ngSubmit)="onSubmit()">
+  <div class="row g-4">
+   
+    <div class="col-md-6">
+      <label class="form-label">Employee Name</label>
+      <input type="text" class="form-control" placeholder="Employee Name" id="EmployeeName"
+        formControlName="Name"
+        [ngClass]="{
+          'is-valid': EmployeeName?.valid && (EmployeeName?.touched || EmployeeName?.dirty),
+          'is-invalid': EmployeeName?.invalid && (EmployeeName?.touched || EmployeeName?.dirty)
+        }" />
+      @if (EmployeeName?.touched || EmployeeName?.dirty) {
+        @if (EmployeeName?.hasError('required')) {
+          <div class="form-text text-danger">Employee Name is required</div>
+        }
+        @if (EmployeeName?.hasError('minlength')) {
+          <div class="form-text text-danger">minimum 3 characters</div>
+        }
+      }
+    </div>
+
+
+    @for (prop of EmployeeProperties; track prop) {
+      
+      @if (prop.type === 'String') {
+        <div class="col-md-6">
+          <label class="form-label">{{ prop.propName }}</label>
+          <input type="text" class="form-control" placeholder="{{ prop.propName }}"
+            id="{{ prop.propName }}" formControlName="{{ prop.propName }}"
+            [ngClass]="{
+              'is-valid': EmployeeForm.get(prop.propName)?.valid && (EmployeeForm.get(prop.propName)?.touched || EmployeeForm.get(prop.propName)?.dirty),
+              'is-invalid': EmployeeForm.get(prop.propName)?.invalid && (EmployeeForm.get(prop.propName)?.touched || EmployeeForm.get(prop.propName)?.dirty)
+            }" />
+          @if (EmployeeForm.get(prop.propName)?.touched || EmployeeForm.get(prop.propName)?.dirty) {
+            @if (EmployeeForm.get(prop.propName)?.hasError('required')) {
+              <div class="form-text text-danger">This field is required</div>
+            }
+          }
+        </div>
+      }
+      @if (prop.type === 'Integer') {
+        <div class="col-md-6">
+          <label class="form-label">{{ prop.propName }}</label>
+          <input type="number" class="form-control" placeholder="{{ prop.propName }}"
+            id="{{ prop.propName }}" formControlName="{{ prop.propName }}"
+            [ngClass]="{
+              'is-valid': EmployeeForm.get(prop.propName)?.valid && (EmployeeForm.get(prop.propName)?.touched || EmployeeForm.get(prop.propName)?.dirty),
+              'is-invalid': EmployeeForm.get(prop.propName)?.invalid && (EmployeeForm.get(prop.propName)?.touched || EmployeeForm.get(prop.propName)?.dirty)
+            }" />
+          @if (EmployeeForm.get(prop.propName)?.touched || EmployeeForm.get(prop.propName)?.dirty) {
+            @if (EmployeeForm.get(prop.propName)?.hasError('required')) {
+              <div class="form-text text-danger">This field is required</div>
+            }
+          }
+        </div>
+      }
+
+      @if (prop.type === 'Date') {
+        <div class="col-md-6">
+          <label class="form-label">{{ prop.propName }}</label>
+          <input type="date" class="form-control" placeholder="{{ prop.propName }}"
+            id="{{ prop.propName }}" formControlName="{{ prop.propName }}"
+            [ngClass]="{
+              'is-valid': getControl(prop.propName)?.valid && (getControl(prop.propName)?.touched ||getControl(prop.propName)?.dirty),
+              'is-invalid': getControl(prop.propName)?.invalid && (getControl(prop.propName)?.touched || getControl(prop.propName)?.dirty)
+            }" />
+          @if (getControl(prop.propName)?.touched || getControl(prop.propName)?.dirty) {
+            @if (getControl(prop.propName)?.hasError('required')) {
+              <div class="form-text text-danger">This field is required</div>
+            }
+          }
+        </div>
+      }
+
+      @if (prop.type === 'DropDown') {
+        <div class="col-md-6">
+          <label class="form-label">{{ prop.propName }}</label>
+          <select class="form-select" id="{{ prop.propName }}" formControlName="{{ prop.propName }}"
+           [ngClass]="{
+              'is-valid': getControl(prop.propName)?.valid && (getControl(prop.propName)?.touched ||getControl(prop.propName)?.dirty),
+              'is-invalid': getControl(prop.propName)?.invalid && (getControl(prop.propName)?.touched || getControl(prop.propName)?.dirty)
+            }">
+            <option value="" disabled selected>Select {{ prop.propName }}</option>
+            @for (option of prop.propValues; track option) {
+              <option value="{{ option }}">{{ option }}</option>
+            }
+          </select>
+          @if (getControl(prop.propName)?.touched || getControl(prop.propName)?.dirty) {
+            @if (getControl(prop.propName)?.hasError('required')) {
+              <div class="form-text text-danger">This field is required</div>
+            }
+          }
+        </div>
+      }
+
+    }
+    <div class="text-center mt-4">
+        <button class="submit-btn btn btn-primary w-100" type="submit">Add Employee</button>
+      </div>
+  </div>
+      </form>
+
+</div>

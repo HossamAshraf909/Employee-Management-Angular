@@ -1,0 +1,68 @@
+<div class="container my-5">
+<div class="Employee-list-wrapper">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="Employee-title">Employees</h2>
+      <button class="btn add-Employee-btn" [routerLink]="['/add-employee']">
+        <i class="fa fa-plus me-2"></i> Add Employee
+      </button>
+       <button class="btn btn-secondary" [routerLink]="['/add-property']">
+      <i class="fa fa-cog me-2"></i> Add Property
+    </button>
+    </div>
+        
+   <!-- Table  -->
+    <table class="table table-hover align-middle mt-4  text-center">
+    @if(properties.length > 0) {
+      <thead>
+        <tr>
+            <th>id</th>
+            <th>Name</th>
+          @for (prop of properties; track $index) {
+            <th>{{ prop.propName }}</th>
+          }
+        </tr>
+      </thead>
+    <tbody>
+      @for (employee of EmployeeList; track $index) {
+        <tr>
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          @for (prop of properties; track $index) {
+            <td>
+              @if (hasPropertyValue(employee, prop.propName)) {
+                {{ getPropertyValue(employee, prop.propName) }}
+              }
+              @else {
+                N/A
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+
+
+    } 
+    @else {
+      <thead>
+        <tr>
+            <th>id</th>
+            <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+          @for (employee of EmployeeList; track $index) {
+          <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name}}</td>
+          </tr>
+        }
+      </tbody>
+    }
+    </table>    
+</div>
+</div>
+
+<!-- <div class="container my-5 w-75 m-auto">
+    
+  </div>  -->

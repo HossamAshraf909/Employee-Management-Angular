@@ -1,0 +1,102 @@
+<div class="Property-wrapper">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="Property-title">Properties</h2>
+    <i 
+      class="Back-btn btn btn-secondary" 
+      [routerLink]="['/read-employee']">
+      <i class="fa-solid fa-circle-arrow-left"></i> Back To Employees
+    </i>
+  </div>
+  @if(Message){
+  <div class="alert" 
+       [ngClass]="{
+         'alert-success': IsSuccess, 
+         'alert-danger': isError
+       }" 
+       role="alert"
+       [class.slide-down-up]="showAlert">
+    {{Message}}
+  </div>
+}
+  <form class="row g-3" [formGroup]="PropertyForm" (ngSubmit)="onSubmit()">
+    <div class="row g-4">
+     
+
+      <div class="col-md-6">
+        <label class="form-label">Property Name</label>
+        <input type="text" class="form-control" placeholder="Property Name" id="PropertyName"
+          formControlName="Name"
+          [ngClass]="{
+            'is-valid' : Name?.valid && (Name?.touched || Name?.dirty),
+            'is-invalid' : Name?.invalid && (Name?.touched || Name?.dirty)
+          }" />
+        @if (Name?.touched || Name?.dirty) {
+          @if (Name?.hasError('required')) {
+            <div class="form-text text-danger">Property Name is required</div>
+          }
+          @if (Name?.hasError('minlength')) {
+            <div class="form-text text-danger">minimum 3 characters</div>
+          }
+        }
+      </div>
+      <!-- Data Type Radio Buttons -->
+<div class="col-md-6">
+  <label class="form-label">Data Type</label>
+  <div class="d-flex gap-3">
+    @for (type of DataType; track $index) {
+      <div class="form-check form-check-inline">
+        <input class="form-check-input"
+               type="radio"
+               [value]="type"
+               formControlName="Type">
+        <label class="form-check-label">{{ type }}</label>
+      </div>
+      }
+           </div>
+        </div>
+        <!-- DropDown Value Handle -->
+@if (PropertyForm.get('Type')?.value === 'DropDown') {
+  <div class="col-12">
+    <label class="form-label">Dropdown Values</label>
+    <div class="row g-2">
+      @for (valueControl of Values.controls; track $index) {
+        <div class="col-md-6">
+          <div class="input-group">
+            <input type="text" class="form-control"
+                   [formControl]="asFormControl(valueControl)"
+                   placeholder="Enter value">
+            <button class="btn btn-danger" type="button" (click)="removeValue($index)">
+              <i class="fa fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      }
+      <div class="col-12 mt-2">
+        <button class="btn btn-secondary" type="button" (click)="addValue()">+ Add Value</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- IsRequired Checkbox -->
+<div class="col-md-6">
+  <label class="form-label d-block">Property Validation</label>
+  <div class="form-check">
+    <input class="form-check-input"
+           type="checkbox"
+           id="isRequired"
+           formControlName="IsRequired">
+    <label class="form-check-label" for="isRequired">
+       this property is required
+    </label>
+  </div>
+</div>
+
+
+
+      <div class="text-center mt-4">
+        <button class="submit-btn btn btn-primary w-100" type="submit">Add Property</button>
+      </div>
+    </div>
+    </form>
+</div>
